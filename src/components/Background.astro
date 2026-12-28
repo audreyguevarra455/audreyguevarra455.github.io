@@ -12,27 +12,15 @@ import src from "/src/assets/light.jpg"
 <BackgroundImage
   src={src}
   alt="light"
-/>
+/> 
 
 <html>
-  <head>
-    <ImageSupportDetection />
-  </head>
-
-  <body>
-    <BackgroundImage
-      src="/src/assets/light.jpg"
-      artDirectives={[
-        {
-          src: "/src/images/portrait.jpg",
-          media: "(orientation: potrait)",
-        },
-      ]}
-    >
-      <Fragment set:html={content} />
-    </BackgroundImage>
-  </body>
+<head>
+<style>
+body  {
+  background-image: url("/src/assets/light.jpg");
+  background-color: #cccccc;
+}
+</style>
+</head>
 </html>
-
-
-  

@@ -1,25 +1,14 @@
 ---
- import Welcome from '../pages/index.astro';
+import Welcome from '../components/Background.astro';
+import Welcome from '../pages/index.astro';
  
-
- // src/layouts/Layout.astro
-import backgroundImage from "/Users/audreyguevarra/eminent-earth/src/assets/light.jpg";
-
-const { language, title } = Astro.props;
-
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
-<html>
  <head>
  <h1>hi</h1>
  </head>
 
-	<body style={`background-image: url(${backgroundImage.src})`}>
-		<!-- use as anchor -->
-		<div id="home"></div>
 
-		<slot />
-	</body>
-<html>
+
  

@@ -1,20 +1,11 @@
 ---
-// src/layouts/Layout.astro
-import backgroundImage from "/Users/audreyguevarra/eminent-earth/src/assets/light.jpg";
+import { getImage } from 'astro:assets';
+import myBg from '../assets/light.jpg';
 
-const { language, title } = Astro.props;
-
+const optimizedBg = await getImage({ src: myBg, format: 'webp' });
+const backgroundUrl = `url(${optimizedBg.src})`;
 ---
 
-<!doctype html>
-<html lang={language}>
-	<head>
-		...
-	</head>
-	<body style={`background-image: url(${backgroundImage.src})`}>
-		<!-- use as anchor -->
-		<div id="home"></div>
-
-		<slot />
-	</body>
-</html>
+<div style={`background-image: ${backgroundUrl};`}>
+  <h1>Optimized Background</h1>
+</div>

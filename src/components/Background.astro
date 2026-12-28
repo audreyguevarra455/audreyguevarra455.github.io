@@ -1,26 +1,19 @@
 ---
-import {
-  BackgroundImage,
-  ImageSupportDetection,
-} from "astro-imagetools/components";
+// src/pages/index.astro
+import bgImage from '/src/assets/light.jpg';
 
-const content = await fetch(import.meta.env.CONTENT_URL).then((r) => r.text());
-
-import src from "/src/assets/light.jpg"
+// Format the URL string for CSS
+const bgUrl = `url(${bgImage.src})`;
 ---
-
-<BackgroundImage
-  src={src}
-  alt="light"
-/> 
-
-<html>
-<head>
-<style>
-body  {
-  background-image: url("/src/assets/light.jpg");
-  background-color: #cccccc;
-}
+ 
+<style define:vars={{ bgUrl }}>
+  .page-wrapper {
+    background-image: var(--bgUrl);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+  }
 </style>
-</head>
-</html>
+
+ 

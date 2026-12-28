@@ -1,21 +1,20 @@
 ---
-// src/pages/index.astro
-import bgImage from '/Users/audreyguevarra/eminent-earth/src/assets/light.jpg';
+// src/layouts/Layout.astro
+import backgroundImage from "/Users/audreyguevarra/eminent-earth/src/assets/light.jpg";
 
-// Format the URL string for CSS
-const bgUrl = `url(${bgImage.src})`;
+const { language, title } = Astro.props;
+
 ---
 
-<main class="page-wrapper">
-  <h1>Welcome to my page</h1>
-</main>
+<!doctype html>
+<html lang={language}>
+	<head>
+		...
+	</head>
+	<body style={`background-image: url(${backgroundImage.src})`}>
+		<!-- use as anchor -->
+		<div id="home"></div>
 
-<style define:vars={{ bgUrl }}>
-  .page-wrapper {
-    background-image: var(--bgUrl);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    min-height: 100vh;
-  }
-</style>
+		<slot />
+	</body>
+</html>

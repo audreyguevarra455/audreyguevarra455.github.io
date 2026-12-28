@@ -1,6 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
-import myBg from '../assets/light.jpg';
+import myBg from '/Users/audreyguevarra/eminent-earth/src/assets/light.jpg';
 
 const optimizedBg = await getImage({ src: myBg, format: 'webp' });
 const backgroundUrl = `url(${optimizedBg.src})`;

@@ -5,7 +5,11 @@ import bgImage from '/Users/audreyguevarra/eminent-earth/src/assets/light.jpg';
 // Format the URL string for CSS
 const bgUrl = `url(${bgImage.src})`;
 ---
- 
+
+<main class="page-wrapper">
+  <h1>Welcome to my page</h1>
+</main>
+
 <style define:vars={{ bgUrl }}>
   .page-wrapper {
     background-image: var(--bgUrl);
@@ -15,5 +19,3 @@ const bgUrl = `url(${bgImage.src})`;
     min-height: 100vh;
   }
 </style>
-
- 

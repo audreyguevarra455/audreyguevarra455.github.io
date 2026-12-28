@@ -1,3 +1,38 @@
-background {
-    background-image: url("light.jpg");
-}
+---
+import {
+  BackgroundImage,
+  ImageSupportDetection,
+} from "astro-imagetools/components";
+
+const content = await fetch(import.meta.env.CONTENT_URL).then((r) => r.text());
+
+import src from "/src/assets/light.jpg"
+---
+
+<BackgroundImage
+  src={src}
+  alt="light"
+/>
+
+<html>
+  <head>
+    <ImageSupportDetection />
+  </head>
+
+  <body>
+    <BackgroundImage
+      src="/src/assets/light.jpg"
+      artDirectives={[
+        {
+          src: "/src/images/portrait.jpg",
+          media: "(orientation: potrait)",
+        },
+      ]}
+    >
+      <Fragment set:html={content} />
+    </BackgroundImage>
+  </body>
+</html>
+
+
+  
